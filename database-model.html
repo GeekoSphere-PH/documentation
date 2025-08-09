@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduKBridge Database Model Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e40af',
+                        accent: '#3b82f6'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-primary to-secondary text-white py-8">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl font-bold mb-2">EduKBridge Database Model</h1>
+            <p class="text-blue-100 text-lg">Comprehensive Data Architecture Report</p>
+            <div class="mt-4 text-sm text-blue-200">
+                Generated on: <span class="font-semibold">August 9, 2025</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        
+        <!-- Executive Summary -->
+        <section class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                <span class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">1</span>
+                Executive Summary
+            </h2>
+            <div class="prose max-w-none">
+                <p class="text-gray-700 mb-4">
+                    The EduKBridge database is designed as a comprehensive educational content management platform with robust user management, 
+                    subscription billing, and content sharing capabilities. Built for PostgreSQL with Hasura GraphQL integration, 
+                    it supports scalable multi-tenant educational applications.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-primary">Core Tables</h3>
+                        <p class="text-2xl font-bold text-gray-800">16</p>
+                        <p class="text-sm text-gray-600">Main entities</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-green-600">Enum Types</h3>
+                        <p class="text-2xl font-bold text-gray-800">11</p>
+                        <p class="text-sm text-gray-600">Type definitions</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-purple-600">Functions</h3>
+                        <p class="text-2xl font-bold text-gray-800">8+</p>
+                        <p class="text-sm text-gray-600">Helper functions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Database Overview -->
+        <section class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                <span class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">2</span>
+                Database Overview
+            </h2>
+            
+            <!-- Core Modules -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <div class="flex items-center mb-3">
+                        <div class="w-4 h-4 bg-blue-500 rounded-full mr-2"></div>
+                        <h3 class="font-semibold text-gray-800">User Management</h3>
+                    </div>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Authentication & Profiles</li>
+                        <li>• Role-based Access Control</li>
+                        <li>• User Relationships</li>
+                        <li>• Credit System</li>
+                    </ul>
+                </div>
+                
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <div class="flex items-center mb-3">
+                        <div class="w-4 h-4 bg-green-500 rounded-full mr-2"></div>
+                        <h3 class="font-semibold text-gray-800">Content Management</h3>
+                    </div>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Study Summaries</li>
+                        <li>• Worksheets</li>
+                        <li>• Content Sharing</li>
+                        <li>• Activity Tracking</li>
+                    </ul>
+                </div>
+                
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <div class="flex items-center mb-3">
+                        <div class="w-4 h-4 bg-purple-500 rounded-full mr-2"></div>
+                        <h3 class="font-semibold text-gray-800">Billing & Commerce</h3>
+                    </div>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Subscription Plans</li>
+                        <li>• Order Management</li>
+                        <li>• Payment Processing</li>
+                        <li>• Coupon System</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Key Features -->
+            <div class="bg-gray-50 rounded-lg p-4">
+                <h3 class="font-semibold text-gray-800 mb-3">Key Technical Features</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>
+                            Row Level Security (RLS) enabled
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>
+                            Hasura GraphQL integration
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>
+                            Comprehensive indexing strategy
+                        </li>
+                    </ul>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>
+                            Audit trail with created/updated tracking
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>
+                            JSON data support for flexible content
+                        </li>
+                        <li class="flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>
+                            Computed fields for GraphQL
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Tables Details -->
+        <section class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">3</span>
+                Core Tables Analysis
+            </h2>
+
+            <!-- Users Module -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-200">
+                    👥 User Management Module
+                </h3>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Users Table -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-primary mb-3">users</h4>
+                        <p class="text-sm text-gray-600 mb-3">Core user authentication and basic information</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Primary Key:</span>
+                                <code class="bg-gray-100 px-2 py-1 rounded">id (UUID)</code>
+                            </div>
+                            <div class="text-gray-600">
+                                <span class="font-medium">Key Fields:</span> email, name, auth_provider_id, is_active, is_block
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Profiles Table -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-primary mb-3">user_profiles</h4>
+                        <p class="text-sm text-gray-600 mb-3">Extended user profile information and demographics</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Primary Key:</span>
+                                <code class="bg-gray-100 px-2 py-1 rounded">user_id (FK)</code>
+                            </div>
+                            <div class="text-gray-600">
+                                <span class="font-medium">Key Fields:</span> first_name, last_name, birthday, address, avatar_url
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Roles Table -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-primary mb-3">roles</h4>
+                        <p class="text-sm text-gray-600 mb-3">System roles for authorization (admin, teacher, student)</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Primary Key:</span>
+                                <code class="bg-gray-100 px-2 py-1 rounded">id (UUID)</code>
+                            </div>
+                            <div class="text-gray-600">
+                                <span class="font-medium">Key Fields:</span> name (unique), description
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Relationships Table -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-primary mb-3">user_relationships</h4>
+                        <p class="text-sm text-gray-600 mb-3">Defines relationships between users (teacher-student, parent-child)</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="text-gray-600">
+                                <span class="font-medium">Relationship Types:</span> parent, guardian, teacher, student, sibling, friend, mentor, colleague
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Module -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-200">
+                    📚 Content Management Module
+                </h3>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- User Content Table -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-primary mb-3">user_content</h4>
+                        <p class="text-sm text-gray-600 mb-3">Educational content (study summaries, worksheets) with metadata</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="text-gray-600">
+                                <span class="font-medium">Content Types:</span> study_summary, worksheet
+                            </div>
+                            <div class="text-gray-600">
+                                <span class="font-medium">Status Flow:</span> uploading → processing → ready → published
+                            </div>
+                            <div class="text-gray-600">
+                                <span class="font-medium">Visibility:</span> public, private, shared, restricted
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Activities Table -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-primary mb-3">content_activities</h4>
+                        <p class="text-sm text-gray-600 mb-3">Tracks user interactions with content</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="text-gray-600">
+                                <span class="font-medium">Activity Types:</span> read, download, share, quiz
+                            </div>
+                            <div class="text-gray-600">
+                                <span class="font-medium">Tracking:</span> started_at, finished_at, score, activity_data (JSON)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Sharing Table -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-primary mb-3">content_sharing</h4>
+                        <p class="text-sm text-gray-600 mb-3">Manages content sharing between users</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="text-gray-600">
+                                <span class="font-medium">Relationships:</span> content_id → shared_by → shared_to
+                            </div>
+                            <div class="text-gray-600">
+                                <span class="font-medium">Constraints:</span> No self-sharing, unique content-user pairs
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Revisions Table -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-primary mb-3">content_revisions</h4>
+                        <p class="text-sm text-gray-600 mb-3">Version control for content changes</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="text-gray-600">
+                                <span class="font-medium">Tracking:</span> previous_content, updated_content, change history
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing Module -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-200">
+                    💳 Billing & Commerce Module
+                </h3>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Plans Table -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-primary mb-3">plans</h4>
+                        <p class="text-sm text-gray-600 mb-3">Subscription plans with pricing and credit allocation</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="text-gray-600">
+                                <span class="font-medium">Billing Periods:</span> monthly, quarterly, yearly, one_time
+                            </div>
+                            <div class="text-gray-600">
+                                <span class="font-medium">Pricing:</span> price_cents, credits_per_cycle, auto_renew
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Subscriptions Table -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-primary mb-3">user_subscriptions</h4>
+                        <p class="text-sm text-gray-600 mb-3">Links users to subscription plans with status tracking</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="text-gray-600">
+                                <span class="font-medium">Status Types:</span> active, canceled, past_due, trialing, incomplete
+                            </div>
+                            <div class="text-gray-600">
+                                <span class="font-medium">Period:</span> started_at, ended_at, metadata (JSON)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Table -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-primary mb-3">orders</h4>
+                        <p class="text-sm text-gray-600 mb-3">Purchase orders for plans and credits</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="text-gray-600">
+                                <span class="font-medium">Status Flow:</span> pending → processing → completed/failed
+                            </div>
+                            <div class="text-gray-600">
+                                <span class="font-medium">Pricing:</span> subtotal, discounts, total (all in cents)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Credit System -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-primary mb-3">user_credits & credit_transactions</h4>
+                        <p class="text-sm text-gray-600 mb-3">Credit balance management with audit trail</p>
+                        <div class="space-y-2 text-sm">
+                            <div class="text-gray-600">
+                                <span class="font-medium">Balance:</span> Non-negative integer balance per user
+                            </div>
+                            <div class="text-gray-600">
+                                <span class="font-medium">Transactions:</span> change_amount, reason, order_id, content_id
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Types & Enums -->
+        <section class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">4</span>
+                Data Types & Enumerations
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-purple-600 mb-3">relationship_type_enum</h4>
+                    <div class="space-y-1 text-sm text-gray-600">
+                        <div>• parent</div>
+                        <div>• guardian</div>
+                        <div>• teacher</div>
+                        <div>• student</div>
+                        <div>• sibling</div>
+                        <div>• friend</div>
+                        <div>• mentor</div>
+                        <div>• colleague</div>
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-purple-600 mb-3">content_status_enum</h4>
+                    <div class="space-y-1 text-sm text-gray-600">
+                        <div>• uploading</div>
+                        <div>• processing</div>
+                        <div>• ready</div>
+                        <div>• published</div>
+                        <div>• rejected</div>
+                        <div>• archived</div>
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-purple-600 mb-3">content_visibility_enum</h4>
+                    <div class="space-y-1 text-sm text-gray-600">
+                        <div>• public</div>
+                        <div>• private</div>
+                        <div>• shared</div>
+                        <div>• restricted</div>
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-purple-600 mb-3">order_status_enum</h4>
+                    <div class="space-y-1 text-sm text-gray-600">
+                        <div>• pending</div>
+                        <div>• processing</div>
+                        <div>• completed</div>
+                        <div>• failed</div>
+                        <div>• cancelled</div>
+                        <div>• refunded</div>
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-purple-600 mb-3">subscription_status_enum</h4>
+                    <div class="space-y-1 text-sm text-gray-600">
+                        <div>• active</div>
+                        <div>• canceled</div>
+                        <div>• past_due</div>
+                        <div>• trialing</div>
+                        <div>• incomplete</div>
+                        <div>• unpaid</div>
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-purple-600 mb-3">payment_provider_enum</h4>
+                    <div class="space-y-1 text-sm text-gray-600">
+                        <div>• gcash</div>
+                        <div>• manual</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security & Permissions -->
+        <section class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">5</span>
+                Security & Permissions
+            </h2>
+
+            <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                <h3 class="font-semibold text-red-800 mb-2">🔒 Row Level Security (RLS)</h3>
+                <p class="text-red-700 text-sm">
+                    All major tables have RLS enabled with comprehensive policies to ensure data isolation and proper access control.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="font-semibold text-gray-800 mb-3">User-Based Policies</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-start">
+                            <span class="w-2 h-2 bg-blue-400 rounded-full mr-2 mt-2"></span>
+                            Users can view/edit their own profiles and content
+                        </li>
+                        <li class="flex items-start">
+                            <span class="w-2 h-2 bg-blue-400 rounded-full mr-2 mt-2"></span>
+                            Users can view their own orders and subscriptions
+                        </li>
+                        <li class="flex items-start">
+                            <span class="w-2 h-2 bg-blue-400 rounded-full mr-2 mt-2"></span>
+                            Users can view their own credit transactions
+                        </li>
+                        <li class="flex items-start">
+                            <span class="w-2 h-2 bg-blue-400 rounded-full mr-2 mt-2"></span>
+                            Users can manage relationships they're part of
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-gray-800 mb-3">Role-Based Policies</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-start">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-2 mt-2"></span>
+                            Admins can view and manage all data
+                        </li>
+                        <li class="flex items-start">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-2 mt-2"></span>
+                            Teachers can view content from their students
+                        </li>
+                        <li class="flex items-start">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-2 mt-2"></span>
+                            Related users can view basic profile information
+                        </li>
+                        <li class="flex items-start">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-2 mt-2"></span>
+                            Content owners can view activities on their content
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                <h4 class="font-semibold text-yellow-800 mb-2">🔑 Authentication Integration</h4>
+                <p class="text-yellow-700 text-sm">
+                    The system uses <code class="bg-yellow-100 px-1 rounded">get_current_user_id()</code> function to retrieve 
+                    the current user from Hasura JWT claims or custom session variables for proper authorization.
+                </p>
+            </div>
+        </section>
+
+        <!-- Indexing Strategy -->
+        <section class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">6</span>
+                Performance & Indexing Strategy
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="font-semibold text-gray-800 mb-3">Primary Indexes</h4>
+                    <div class="space-y-3">
+                        <div class="bg-gray-50 p-3 rounded">
+                            <div class="font-medium text-sm">User Operations</div>
+                            <div class="text-xs text-gray-600 mt-1">
+                                • Email lookups<br>
+                                • Auth provider integration<br>
+                                • Active user filtering
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded">
+                            <div class="font-medium text-sm">Content Access</div>
+                            <div class="text-xs text-gray-600 mt-1">
+                                • User content filtering<br>
+                                • Status-based queries<br>
+                                • Visibility permissions
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-gray-800 mb-3">Composite Indexes</h4>
+                    <div class="space-y-3">
+                        <div class="bg-gray-50 p-3 rounded">
+                            <div class="font-medium text-sm">Billing Operations</div>
+                            <div class="text-xs text-gray-600 mt-1">
+                                • User subscription status<br>
+                                • Order status by user<br>
+                                • Transaction tracking
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded">
+                            <div class="font-medium text-sm">Analytics Queries</div>
+                            <div class="text-xs text-gray-600 mt-1">
+                                • Content activity tracking<br>
+                                • User engagement metrics<br>
+                                • Sharing statistics
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h4 class="font-semibold text-blue-800 mb-2">🚀 Hasura Optimizations</h4>
+                <p class="text-blue-700 text-sm mb-2">
+                    Special indexes created for GraphQL query performance:
+                </p>
+                <ul class="text-sm text-blue-600 space-y-1">
+                    <li>• Concurrent index creation for minimal downtime</li>
+                    <li>• Composite indexes for complex relationship queries</li>
+                    <li>• Partial indexes for frequently filtered states</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Business Logic -->
+        <section class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">7</span>
+                Business Logic & Computed Fields
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-primary mb-3">User Functions</h4>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-xs">user_full_name()</code>
+                            <p class="text-gray-600 mt-1">Concatenates first and last name for display</p>
+                        </div>
+                        <div>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-xs">user_subscription_status()</code>
+                            <p class="text-gray-600 mt-1">Returns current subscription status (active/inactive)</p>
+                        </div>
+                        <div>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-xs">user_credit_balance()</code>
+                            <p class="text-gray-600 mt-1">Returns current credit balance for user</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h4 class="font-semibold text-primary mb-3">Content Functions</h4>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-xs">user_content_summary()</code>
+                            <p class="text-gray-600 mt-1">Returns content metadata (word count, interactions, status)</p>
+                        </div>
+                        <div>
+                            <code class="bg-gray-100 px-2 py-1 rounded text-xs">content_interaction_stats()</code>
+                            <p class="text-gray-600 mt-1">Aggregates views, downloads, shares, and user engagement</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <h4 class="font-semibold text-gray-800 mb-3">Automated Triggers</h4>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <span class="font-medium text-gray-700">Update Triggers:</span>
+                            <p class="text-gray-600 mt-1">
+                                Automatically update <code class="bg-gray-200 px-1 rounded">updated_at</code> and 
+                                <code class="bg-gray-200 px-1 rounded">updated_by</code> fields on record changes
+                            </p>
+                        </div>
+                        <div>
+                            <span class="font-medium text-gray-700">Audit Trail:</span>
+                            <p class="text-gray-600 mt-1">
+                                Track who created and modified records with 
+                                <code class="bg-gray-200 px-1 rounded">created_by</code> and user session integration
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Relationships & Constraints -->
+        <section class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">8</span>
+                Relationships & Data Integrity
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="font-semibold text-gray-800 mb-3">Foreign Key Relationships</h4>
+                    <div class="space-y-3 text-sm">
+                        <div class="border-l-4 border-blue-400 pl-3">
+                            <div class="font-medium">User Hierarchy</div>
+                            <div class="text-gray-600">users → user_profiles (1:1)</div>
+                            <div class="text-gray-600">users → user_roles (1:N)</div>
+                            <div class="text-gray-600">users → user_relationships (M:N)</div>
+                        </div>
+                        <div class="border-l-4 border-green-400 pl-3">
+                            <div class="font-medium">Content Flow</div>
+                            <div class="text-gray-600">users → user_content (1:N)</div>
+                            <div class="text-gray-600">user_content → content_activities (1:N)</div>
+                            <div class="text-gray-600">user_content → content_sharing (1:N)</div>
+                        </div>
+                        <div class="border-l-4 border-purple-400 pl-3">
+                            <div class="font-medium">Billing Chain</div>
+                            <div class="text-gray-600">users → orders → order_transactions</div>
+                            <div class="text-gray-600">plans → user_subscriptions</div>
+                            <div class="text-gray-600">orders → credit_transactions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-gray-800 mb-3">Data Integrity Constraints</h4>
+                    <div class="space-y-3 text-sm">
+                        <div class="bg-red-50 border border-red-200 rounded p-3">
+                            <div class="font-medium text-red-800">Business Rules</div>
+                            <ul class="text-red-700 mt-1 space-y-1">
+                                <li>• No negative credit balances</li>
+                                <li>• No self-relationships between users</li>
+                                <li>• Subscription end dates must be after start dates</li>
+                                <li>• Activity finish times must be after start times</li>
+                            </ul>
+                        </div>
+                        <div class="bg-green-50 border border-green-200 rounded p-3">
+                            <div class="font-medium text-green-800">Unique Constraints</div>
+                            <ul class="text-green-700 mt-1 space-y-1">
+                                <li>• User email addresses</li>
+                                <li>• Role names</li>
+                                <li>• User-role combinations</li>
+                                <li>• Content sharing pairs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Recommendations -->
+        <section class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center text-sm mr-3">9</span>
+                Technical Recommendations
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-green-800 mb-2">✅ Strengths</h4>
+                        <ul class="text-green-700 text-sm space-y-1">
+                            <li>• Comprehensive RLS implementation</li>
+                            <li>• Well-structured enum types</li>
+                            <li>• Proper indexing strategy</li>
+                            <li>• Audit trail capabilities</li>
+                            <li>• Hasura GraphQL integration</li>
+                            <li>• Flexible JSON content storage</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <h4 class="font-semibold text-yellow-800 mb-2">⚠️ Considerations</h4>
+                        <ul class="text-yellow-700 text-sm space-y-1">
+                            <li>• Monitor JSON query performance</li>
+                            <li>• Implement content versioning strategy</li>
+                            <li>• Consider data archiving for old activities</li>
+                            <li>• Plan for multi-region deployment</li>
+                            <li>• Implement backup and recovery procedures</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h4 class="font-semibold text-blue-800 mb-2">🔄 Scalability Recommendations</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-blue-700">
+                    <div>
+                        <span class="font-medium">Performance:</span>
+                        <ul class="mt-1 space-y-1">
+                            <li>• Implement connection pooling</li>
+                            <li>• Consider read replicas for analytics</li>
+                            <li>• Monitor slow query log</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <span class="font-medium">Maintenance:</span>
+                        <ul class="mt-1 space-y-1">
+                            <li>• Regular VACUUM and ANALYZE</li>
+                            <li>• Monitor index usage statistics</li>
+                            <li>• Plan for schema migrations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="bg-gradient-to-r from-primary to-secondary text-white rounded-lg p-6">
+            <h2 class="text-2xl font-bold mb-4">Summary</h2>
+            <p class="text-blue-100 mb-4">
+                The EduKBridge database represents a well-architected solution for educational content management with robust security, 
+                comprehensive user management, and scalable billing capabilities. The integration with Hasura GraphQL provides 
+                excellent API capabilities while maintaining strong data security through Row Level Security.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                <div class="bg-white bg-opacity-10 rounded-lg p-4">
+                    <h3 class="font-semibold text-lg">Security First</h3>
+                    <p class="text-sm text-blue-100 mt-2">
+                        RLS policies ensure proper data isolation and access control across all tables
+                    </p>
+                </div>
+                <div class="bg-white bg-opacity-10 rounded-lg p-4">
+                    <h3 class="font-semibold text-lg">Performance Ready</h3>
+                    <p class="text-sm text-blue-100 mt-2">
+                        Comprehensive indexing and optimization for GraphQL queries
+                    </p>
+                </div>
+                <div class="bg-white bg-opacity-10 rounded-lg p-4">
+                    <h3 class="font-semibold text-lg">Business Logic</h3>
+                    <p class="text-sm text-blue-100 mt-2">
+                        Rich computed fields and functions support complex business requirements
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-6 mt-12">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-sm">
+                EduKBridge Database Model Report • Generated August 9, 2025 • 
+                <span class="text-blue-400">PostgreSQL + Hasura GraphQL</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for interactivity -->
+    <script>
+        // Add smooth scrolling
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to cards
+            const cards = document.querySelectorAll('.border');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.classList.add('shadow-lg', 'transform', 'scale-105');
+                    this.style.transition = 'all 0.2s ease-in-out';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.classList.remove('shadow-lg', 'transform', 'scale-105');
+                });
+            });
+
+            // Print functionality
+            if (window.location.search.includes('print=true')) {
+                window.print();
+            }
+        });
+
+        // Function to print the report
+        function printReport() {
+            window.print();
+        }
+
+        // Function to export (placeholder)
+        function exportReport() {
+            alert('Export functionality would be implemented here');
+        }
+    </script>
+</body>
+</html>
